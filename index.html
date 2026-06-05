@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MURALI | Luxury Creative Portfolio</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #020204;
+            --surface-card: rgba(10, 11, 18, 0.5);
+            --surface-hover: rgba(20, 22, 36, 0.8);
+            --border-primary: rgba(255, 255, 255, 0.03);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --accent-glow: #38bdf8;
+            --accent-neon: #a855f7;
+            
+            /* High-End Luxury Metallic Text Gradient */
+            --luxury-gradient: linear-gradient(135deg, #ffffff 0%, #a3a3a3 50%, #ffffff 100%);
+            --neon-gradient: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
+            
+            --text-main: #f4f4f6;
+            --text-muted: #7e808c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 130px;
+            background-color: var(--bg-dark);
+        }
+        
+        /* Custom Luxury Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-glow);
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            
+            /* Cinematic Aurora Mesh Background */
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(168, 85, 247, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.03) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Subtle Dynamic Grain Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        
+        /* Avant-Garde Minimalist Navbar */
+        nav {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(2, 2, 4, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border-primary);
+            padding: 1rem 3rem;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+        
+        /* Section Setup */
+        section {
+            padding: 10rem 8% 6rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        
+        /* Hero Presentation */
+        #hero {
+            align-items: flex-start;
+            text-align: left;
+            position: relative;
+        }
+        
+        .hero-badge {
+            border-left: 2px solid var(--accent-glow);
+            padding-left: 1rem;
+            color: var(--accent-glow);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+        
+        #hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6.5rem;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+            margin-bottom: 2.5rem;
+            background: var(--luxury-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        #hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 4.5rem;
+            font-weight: 300;
+        }
+        
+        /* Premium Interactive Buttons */
+        .action-tray {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .btn-luxury {
+            padding: 1.2rem 3rem;
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid #fff;
+            cursor: pointer;
+        }
+        
+        .btn-luxury:hover {
+            transform: scale(1.03);
+            background: transparent;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(255,255,255,0.05);
+        }
+        
+        .btn-outline {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        /* Core Typography */
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+            background: var(--luxury-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 5rem;
+            font-weight: 300;
+        }
+        
+        /* Modern Industrial Portfolio Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .showcase-item {
+            background: var(--surface-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .showcase-item:hover {
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+        }
+        
+        .showcase-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .showcase-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .showcase-link {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .showcase-item:hover .showcase-link {
+            gap: 1rem;
+            color: var(--accent-glow);
+        }
+        
+        /* Sub-Page Cinematic Vault Environment */
+        .vault-theater {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #06070c;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 32px;
+            padding: 5rem 3.5rem;
+            margin-top: 5rem;
+        }
+        
+        .vault-theater.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .theater-title-row {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 2rem;
+        }
+
+        .theater-header {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 4rem 0 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theater-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+
+        /* Dynamic Masonry Layout for Mixed Media */
+     .theater-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.theater-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 1.2rem;
+    transition: all 0.4s ease;
+}
+.image-wrapper {
+            width: 100%;
+            height: 200px; /* நீங்கள் விரும்பும் உயரம் */
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #111; /* படம் லோட் ஆகும் வரை கருப்பு நிறம் */
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* படம் சிதையாமல் கச்சிதமாக பொருந்த */
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.05); /* மவுஸ் வைக்கும்போது லேசாக பெரிதாகும் */
+        }
+
+        /* Theater Card Design */
+        
+        .theater-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            padding: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .theater-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+/* 9:16 வீடியோ பிரேம் (பெரிதாக்கப்பட்டது) */
+.video-wrapper-vertical {
+    position: relative;
+    width: 100%;
+    max-width: 400px; /* பிரேமின் அகலத்தைக் கட்டுப்படுத்த */
+    margin: 0 auto;
+    padding-bottom: 177.77%; 
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px; /* ஓரங்களை இன்னும் அழகாக மாற்ற */
+    background: #000;
+}
+
+/* 16:9 வீடியோ பிரேம் (பெரிதாக்கப்பட்டது) */
+.video-wrapper-horizontal {
+    position: relative;
+    width: 100%;
+    max-width: 700px; /* பிரேமின் அகலத்தைக் கட்டுப்படுத்த */
+    margin: 0 auto;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #000;
+}
+
+/* வீடியோவை பிரேமிற்குள் Fit செய்ய */
+/* வீடியோ பிரேம்கள் சிதையாமல் இருக்க */
+.video-wrapper-horizontal iframe, 
+.video-wrapper-vertical iframe {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    border: 0;
+    object-fit: contain; /* இது வீடியோவை பிரேமிற்குள் சரியாகப் பொருத்தும் */
+    background-color: #000; /* கூடுதல் பாதுகாப்புக்கு கறுப்பு நிறம் */
+}
+        
+        .image-wrapper {
+            width: 100%;
+            height: 240px; 
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #000;
+        }
+        
+        .image-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .image-wrapper:hover img {
+            transform: scale(1.04);
+        }
+        
+        .media-meta {
+            padding: 1.5rem 0.5rem 0.5rem;
+        }
+        
+        .media-meta .meta-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-glow);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .media-meta h4 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .media-meta a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+
+        
+        /* Studio Capabilities Layout */
+        .studio-matrix { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2rem; 
+        }
+        
+        .matrix-box {
+            background: var(--surface-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 28px;
+            padding: 4.5rem 3.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .matrix-box:hover {
+            border-color: rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.01);
+        }
+
+        .matrix-box h3 { 
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem; 
+            margin-bottom: 2.5rem; 
+            font-weight: 700; 
+        }
+
+        .matrix-box ul { list-style: none; }
+
+        .matrix-box ul li { 
+            margin-bottom: 1.5rem; 
+            font-size: 0.95rem; 
+            color: var(--text-muted); 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem;
+            font-weight: 300;
+        }
+
+        .matrix-box ul li::before { 
+            content: ""; 
+            width: 4px; height: 4px; 
+            background: #fff; 
+            border-radius: 50%;
+        }
+        
+
+        
+        .node-content h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; }
+        .node-content p { color: var(--accent-neon); font-size: 0.9rem; margin-top: 0.3rem; font-weight: 500; letter-spacing: 0.5px; }
+        .node-details { font-size: 1rem; color: var(--text-muted); margin-top: 1.2rem; max-width: 800px; line-height: 1.8; font-weight: 300; }
+        
+        .node-stamp {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+        
+        /* Immersive Studio Lightbox Overlay */
+        .studio-lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(1, 1, 2, 0.98);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 2000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .studio-lightbox.active { opacity: 1; pointer-events: auto; }
+        .lightbox-element {
+            max-width: 75%; max-height: 75vh; border-radius: 8px;
+            transform: scale(0.98); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .studio-lightbox.active .lightbox-element { transform: scale(1); }
+        .lightbox-kill {
+            position: absolute; top: 40px; right: 40px;
+            color: var(--text-muted); font-size: 2.5rem; cursor: pointer; transition: color 0.2s;
+        }
+        .lightbox-kill:hover { color: #fff; }
+        
+        #contact { text-align: center; align-items: center; min-height: 90vh; }
+        #contact h2 { font-size: 5rem; line-height: 1; margin-bottom: 2rem; }
+        .studio-footer { margin-top: 8rem; color: rgba(255,255,255,0.15); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+        
+        /* Responsive Framework */
+        @media (max-width: 968px) {
+            #hero h1 { font-size: 4.5rem; }
+            section { padding: 8rem 6% 4rem; }
+            .section-title { font-size: 3rem; }
+        }
+        
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 3.2rem; }
+            .nav-links { display: none; }
+            .timeline-node { flex-direction: column; gap: 1.5rem; padding: 2rem; }
+            .vault-theater { padding: 3rem 1.5rem; }
+            .action-tray { flex-direction: column; width: 100%; max-width: 350px; }
+            #contact h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<title>MURALI | Creative Systems Studio</title>
+<body>
+
+    <!-- Minimalist Studio Navigation -->
+    <nav>
+        <!-- Title tag update -->
+<svg width="150" height="40" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Murali text -->
+  <text x="0" y="40" font-family="'Space Grotesk', sans-serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="2">MURALI</text>
+  
+  <!-- Studio text -->
+  <text x="135" y="40" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="300" fill="#7e808c" letter-spacing="4">STUDIO</text>
+  
+  <!-- Decorative Accent Line -->
+  <line x1="0" y1="50" x2="190" y2="50" stroke="url(#paint0_linear)" stroke-width="1"/>
+  
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Logo update -->
+
+<!-- (Aluthu "Murali | Systems" endru kooda mattralam) -->
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#work">Works</a></li>
+            <li><a href="#expertise">Studio</a></li>
+           
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Immersive Creative Studio Hero -->
+    <section id="hero">
+        <div class="hero-badge">Creative Architecture // Portfolio 2026</div>
+        <h1>We design<br>cinematic system<br>experiences.</h1>
+        <p>A master curation of dynamic broadcast elements, premium corporate brand languages, and high-performance layout frameworks built for the modern digital era.</p>
+        <div class="action-tray">
+            <a href="#work" class="btn-luxury">View Showcase</a>
+            <a href="#contact" class="btn-outline">Initiate Project</a>
+        </div>
+    </section>
+
+    <!-- Premium Interactive Portals Portfolio Grid -->
+    <section id="work">
+        <h2 class="section-title">Selected Works</h2>
+        <p class="section-subtitle">Select a studio portal to activate its high-fidelity sub-page media environment.</p>
+        
+        <div class="showcase-grid">
+            <!-- Card 1 -->
+            <div class="showcase-item" onclick="launchVaultTheater('chettinad')">
+                <div>
+                    <h3>Chettinad Hospital & Research Inst.</h3>
+                    <p>Clinical brand frameworks, high-end educational motion pictures, and academic promotional systems.</p>
+                </div>
+                <div class="showcase-link">Enter Project Vault <span>→</span></div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="showcase-item" onclick="launchVaultTheater('teak')">
+                <div>
+                    <h3>Teak Home Luxury Living</h3>
+                    <p>Algorithmic social media identity, curated commercial lookbooks, and high-definition product cinema.</p>
+                </div>
+                <div class="showcase-link">Enter Project Vault <span>→</span></div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="showcase-item" onclick="launchVaultTheater('broadcast')">
+                <div>
+                    <h3>Broadcast Advertising Networks</h3>
+                    <p>Localized commercial broadcast productions, kinetic typography assets, and multi-network ad structures.</p>
+                </div>
+                <div class="showcase-link">Enter Project Vault <span>→</span></div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="showcase-item" onclick="launchVaultTheater('parttime')">
+                <div>
+                    <h3>Independent Directives</h3>
+                    <p>A premium catalog of freelance visual assets, personal short-film projects, and editorial master designs.</p>
+                </div>
+                <div class="showcase-link">Enter Project Vault <span>→</span></div>
+            </div>
+        </div>
+
+        <!-- Sub-Page Premium Vault Theater Layer -->
+        <div class="vault-theater" id="theater-canvas">
+            <div class="theater-title-row">
+                <div>
+                    <h2 id="theater-headline" style="font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em;">Workspace Asset Chamber</h2>
+                    <p style="color: var(--accent-glow); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; margin-top: 0.4rem;">Sub-Page Asset Vector</p>
+                </div>
+                <button class="btn-outline" style="padding: 0.7rem 1.8rem; font-size: 0.75rem;" onclick="terminateVaultTheater()">✕ Terminate View</button>
+            </div>
+            <div id="theater-dynamic-injector"></div>
+        </div>
+    </section>
+
+    <!-- Capabilities Matrix Section -->
+    <section id="expertise">
+        <h2 class="section-title">Capabilities</h2>
+        <p class="section-subtitle">The multi-disciplinary technical stack driving high-end aesthetic value.</p>
+        
+        <div class="studio-matrix">
+            <div class="matrix-box">
+                <h3 style="color: var(--accent-glow);">01 / Motion Design</h3>
+                <ul>
+                    <li>Cinematic Video Post-Production</li>
+                    <li>Dynamic Motion Graphics Engineering</li>
+                    <li>Sound Architecture & Wave Alignment</li>
+                    <li>Production Workflows: Premiere & After Effects</li>
+                </ul>
+            </div>
+            <div class="matrix-box">
+                <h3 style="color: var(--accent-neon);">02 / Brand Systems</h3>
+                <ul>
+                    <li>High-Aesthetic Spatial Typography</li>
+                    <li>Vector Brand Identity Blueprints</li>
+                    <li>Digital Layout Systems & Fine Asset Curation</li>
+                    <li>Expertise: Elite Creative Cloud Operations</li>
+                </ul>
+            </div>
+            <div class="matrix-box">
+                <h3 style="color: #f43f5e;">03 / System Architecture</h3>
+                <ul>
+                    <li>3D Spatial Environmental Layouts</li>
+                    <li>Interactive Interface Frontend Logic</li>
+                    <li>Scalable Component Matrix Layouts</li>
+                    <li>MCA Computer Application Core Concepts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- Elite Minimalist Footer Connect -->
+    <section id="contact">
+        <h2 class="section-title">Let’s interface.</h2>
+        <p class="section-subtitle" style="margin-bottom: 4rem;">Available for high-end consultancy, full-scale creative design directions, and technical system engineering roles.</p>
+        
+        <div class="action-tray" style="justify-content: center; margin: 0 auto;">
+            <a href="mailto:muralirtomail@gamail.com" class="btn-luxury">muralirtomail@gamail.com</a>
+            <a href="tel:+917339394266" class="btn-outline">+91 73393 94255</a>
+        </div>
+        
+        <p class="studio-footer">Designed with absolute precision / © 2026 MURALI STUDIO</p>
+    </section>
+
+    <!-- Studio Immersive Lightbox Overlay -->
+    <div class="studio-lightbox" id="lightbox-studio-layer" onclick="dismissStudioLightbox()">
+        <span class="lightbox-kill">×</span>
+        <img class="lightbox-element" id="lightbox-studio-element" src="" alt="Studio Asset Archive" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- Centralized Asset Engine Matrix -->
+   <script>
+    const projectDatabase = {
+        chettinad: {
+        headline: "Chettinad Brand Vault Engine",
+        assets: [
+            // இங்கே உங்கள் 51 லிங்க்குகளையும் இந்த பார்மட்டில் மாற்றவும்:
+// Instagram Post
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1CWwOpRMraG0ArQYppoOsefOyQ2o5TCIs', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1DBnUsM8-cdl3dnxQa9UQPBXRJMJy5081', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1MN6loncyn7ws6aGGIQUDSs-4LlumQNdG', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/18T_PZFKFgSNidWuRpNzSm6f_AqMO_DYD', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1NQY---9ztzrsR1zkplnhm9vpMcyVAlRg', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1PRHnfbUi9o5MgBgnrTzvYWA-JHDF23HV', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1Sl01REDLkPeDhIu0GU_g3m2zmgdKmlrp', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1VkpNMEZBYrXXRAnR2dhKrhjw_k3WGYsF', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1Wa_3hnBiWDffUpB86WyrydKv3-oDZGra', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1Y3j5KJYCPRBtb7hvXiOwxXB7z6tcxnGz', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1ZI-jLdwNi_mSccNO23kxPnI_s88jU7DS', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1ckShrdY_JX7GvJgjRqC8INk5Y1fT_J1y', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1i94p9r73QT34IvFytEBtWV6GHm-z3cDX', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1ixwaFeqzaQ0FjJ1aZAGLPPy4SJau-9eK', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1mrLuig9zn1okhuBZauQxTrtpTIE0PqW5', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1nLMEX1cdoekEZRt1SJL4r2iJhfdpvrVG', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1neAVfblcWmggnguoAoWpSqVv63Hs7_uF', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1oGMdCQtyXcEaBY_PFfbekKVggsVS0Fn8', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1p9hoQr65UoqGMEQ_VJ6_wTvfefHZ1Xi0', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1qG-Qk_ljSAqHPo6cp_gF0VQ7cNiRvV4n', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1rbBB7y9EepYA5YpzQILCLtCfL2KNqMhy', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1tXH4oEB54piqxNFz7qWEwsfaff45ZB5D', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1wFpI0Oy6-hmO6P570T9FaO4FbDqdVF47', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1xGfOEiuLFIDEqU93g3zbaGzWxKvkudf5', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1zLp6NC3Mh6E0MDKy-KYa6E7WrZYYAl0H', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/12XV3bJ_lKbmJUbDzl3vDVEU29sqr1ztW', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/14UGT23d8t7WWlfMRAOLwPYIG5PjeHQlj', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1LF9lU0a5x9MPwoXb8nme7MQYmjRtjCDW', subtitle: 'Digital Editorial Assets', label: 'Creative Campaign Blueprints' },
+
+
+//Flyer
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1H9XPJfG1MBZCYa8GQth1yPnITJRHXBVL', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1SapQjNZ55I8ckZ9ZK7XBrbsH3IgDbm81', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1nHCCC1SovCqFhFtRHLZsWW59__eYHFtM', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1pN1a2_Yie7F393lDUOxxgdVJsCaadQrm', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1v0GGNrDqK9-QmNk-5edB5ZK6w3b4UdCk', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/113fSmWtoVohcEnhuYEHJ3mRRrQs5N__7', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1xvvRG52YxOhlPX-a-hkQvamZ3NHO8Ak3', subtitle: 'Print Collateral', label: 'Creative Campaign Blueprints' },
+
+
+
+//Pamphlet-Pdf
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/12FBHCYQysB4Jzn-PK3voPEFnSPcKs_Ql', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1CcvRhIFUwW9BmEMZhi9t3YsFmswklh7o', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/11gItRnzoDbsQ1obGmdK_GH0u0dZrpByN', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1SVVtXYHVKmAra1cIt8dTDJ4xhOMvMCT8', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1x6DleiDgMGlZoc6apdhdBiENQZ-zEHNI', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1xTPZsbz2N16vSn0OwGWKCGmbJVfWrj5i', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1zFfHXO50RTRgeTBZGAtjXghEXX_M6lmo', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1G7gjh4gnqJ6B3XGHxeRi2EpRnV9gNdOB', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1JNHYEZAzhrGEyoWohaPv1yDedYvvBLxQ', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1abJjBkesTYgecEbrDML1gdUSxexiAfku', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1eq4GK7j2dpD9RWgAwTrVT6wcgDaR-tsE', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1heoVCLnpDkdRYv2cOW6BnLFL_HdLjaCy', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1plMJ1AunRI2nrvDjC7zKXTk8kqDBve6h', subtitle: 'Event & Campaign Leaflets', label: 'Creative Campaign Blueprints' },
+
+
+// Website Banner
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/175eK-1yCBnLfFqi_RLVm-yLCajLWF3wq', subtitle: 'Digital Web Presence Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/17zR5ezM8OdaNh_md1MPBjs9vPd-h0cth', subtitle: 'Digital Web Presence Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1JpJNQ-qS4bjyZKK0PBGLWGmq03CaWwiP', subtitle: 'Digital Web Presence Assets', label: 'Creative Campaign Blueprints' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1WUkzVpUZt5CG2Xj1suZd-i1Lu768GEAv', subtitle: 'Digital Web Presence Assets', label: 'Creative Campaign Blueprints' }
+
+
+
+            // ... இப்படி 51 படங்களையும் சேர்க்கவும்
+        ]
+    },
+
+
+      teak: {
+    headline: "Teak Home Luxury Asset Engine",
+    assets: [
+       { kind: 'video', ratio: 'vertical', url: 'https://drive.google.com/file/d/1WhwqubTSVO8cZi_Z0cHJPRMlbcb8lH0R/preview', subtitle: 'Short-Form Broadcast Assets', label: 'Digital Narrative Motion' },
+       { kind: 'video', ratio: 'vertical', url: 'https://drive.google.com/file/d/1ZwYN6LgQztAz_kBxx6UyJpZXp0APTb5U/preview', subtitle: 'Short-Form Broadcast Assets', label: 'Digital Narrative Motion' },
+       { kind: 'video', ratio: 'vertical', url: 'https://drive.google.com/file/d/1bzqL1UrEC6kBXCShMmSFNnmfMQajTs-C/preview', subtitle: 'Short-Form Broadcast Assets', label: 'Digital Narrative Motion' }            
+    
+    
+       ]
+},
+
+broadcast: {
+    headline: "Broadcast Advertisement",
+    assets: [
+        { kind: 'video', ratio: 'horizontal', url: 'https://drive.google.com/file/d/1TCjo5dc34mh1SUs-rgLD2tIYmb9CDfgp/preview', subtitle: 'Commercial Broadcast Assets', label: 'Brand Narrative Motion' },
+        { kind: 'video', ratio: 'horizontal', url: 'https://drive.google.com/file/d/1wnobb3DVfskarqQC1_PLdt8kI6GUSL_w/preview', subtitle: 'Commercial Broadcast Assets', label: 'Brand Narrative Motion' }
+    ]
+},
+
+parttime: {
+    headline: "Graphic Design Collaterals",
+    assets: [
+       // Google Drive இணைப்புகளின் தொகுப்பு:
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/11Hm5TvfAUbVC8xpmuoVyFjYjL2kBwdvL', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/17k6Ws-Ex0VUqH1CEQ0MI5r7WkaDl2ULE', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1B3o-mNnl7pFH2IFcZiNw2NQI1abWoMU8', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1ESheKxsBB3dFdDC3cL3eiUQzltLmNXGO', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1I8aby-98S1NarKV7VyAO5UTohtmDhmXS', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1Mc_bCQwyzA9DwWs7OL3ry1_lSScOgV0S', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1PWlmb22eF2jVt4hPSge_eWUIhGAft5mP', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1Q9OWUuDU5oemDE8Eo8u_eppIEr1Egw7Q', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1V0oXMc_NN9_Dg_4uSfwKtvbstATFTeYI', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1XBRh_vgL_2YqtitvgyRXWb8FFl9yW_yX', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1YqYcHl8SWnAdkI9rWKFvnKXWj1dwGfvj', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1hmcvj3Yo9YcRnS6BdLFjvGCk6CR4SCj5', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1i2JdLusnGg9nLTlqaUvv3tWkvWIBlkfl', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1j1U8CkQTLWMdb19rVOhg9IGYqZxwP4rz', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1kLG7anbgcdyi2vtR-fP3cCmdERRrauUn', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1msT7f7E__uEu8Hxgerg2_EDDapF0-HMN', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1n-CWowqk-Gc4WRDsiEMK8y6jZVNt99fr', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' },
+{ kind: 'image', url: 'https://lh3.googleusercontent.com/d/1wHe0vA81lU0IG-MW7y8IjGBv4ak9c6X6', subtitle: 'Print Collateral', label: 'Print-Ready Brand Assets' }
+
+    ]
+}
+
+
+
+
+        // மற்ற பிரிவுகளும் அப்படியே இருக்கட்டும்...
+    };
+
+   // [மாற்றம்]: பக்கம் லோட் ஆகும்போதே இந்த பங்க்ஷன் இயங்கும்
+    window.onload = function() {
+        // Smooth scroll thaduppatharkaga 'auto' use seiyavum
+        launchVaultTheater('chettinad');
+        document.getElementById('theater-canvas').scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+
+    function launchVaultTheater(key) {
+        const packageData = projectDatabase[key];
+        if (!packageData) return;
+
+        document.getElementById('theater-headline').innerText = packageData.headline;
+        // ... மீதமுள்ள குறியீடுகள் அப்படியே இருக்கும் ...
+
+        
+        const targetMatrix = document.getElementById('theater-dynamic-injector');
+        targetMatrix.innerHTML = '';
+
+        const videos = packageData.assets.filter(a => a.kind === 'video');
+        const images = packageData.assets.filter(a => a.kind === 'image');
+
+        let builtHTML = '';
+        
+        // வீடியோ பகுதி
+        // வீடியோ பகுதி - வீடியோக்கள் சிதையாமல் இருக்க மாற்றப்பட்டது
+if (videos.length > 0) {
+    builtHTML += `<div class="theater-header">// Dynamic Motion Broadcast System</div><div class="theater-masonry">`;
+    videos.forEach(item => {
+        const wrapperClass = (item.ratio === 'horizontal') ? 'video-wrapper-horizontal' : 'video-wrapper-vertical';
+        
+        // Teak பிரிவிற்கு மட்டும் லிங்க்
+        let youtubeLinkHTML = '';
+        if (key === 'teak') {
+            youtubeLinkHTML = `<a href="https://www.youtube.com/@teakhome-teakwoodfurniturestor/shorts" target="_blank" style="color: #38bdf8; text-decoration: none; font-size: 0.9em; margin-top: 5px; display: block;">Visit Our YouTube Channel →</a>`;
+        }
+        
+        // CSS object-fit பயன்படும் வகையில் iframe-ல் மாற்றங்கள் செய்யப்பட்டுள்ளன
+        builtHTML += `
+        <div class="theater-card">
+            <div class="${wrapperClass}">
+                <iframe src="${item.url}" allow="autoplay" allowfullscreen scrolling="no" 
+                style="border: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: contain;">
+                </iframe>
+            </div>
+            <div class="media-meta">
+                <div class="meta-tag">${item.subtitle}</div>
+                <h4>${item.label}</h4>
+                ${youtubeLinkHTML} 
+            </div>
+        </div>`;
+    });
+    builtHTML += `</div>`;
+}
+
+        // இமேஜ் பகுதி (இங்கு YouTube லிங்க் நீக்கப்பட்டுவிட்டது)
+        if (images.length > 0) {
+            builtHTML += `<div class="theater-header">// High-Definition Static Architectures</div><div class="theater-masonry">`;
+            images.forEach(item => {
+                builtHTML += `
+                    <div class="theater-card">
+                        <div class="image-wrapper" onclick="triggerStudioLightbox('${item.url}')">
+                            <img src="${item.url}" alt="${item.label}" loading="lazy" onerror="this.style.display='none'">
+                        </div>
+                        <div class="media-meta">
+                            <div class="meta-tag">${item.subtitle}</div>
+                            <h4>${item.label}</h4>
+                        </div>
+                    </div>`;
+            });
+            builtHTML += `</div>`;
+        }
+
+        targetMatrix.innerHTML = builtHTML;
+        const theaterCanvas = document.getElementById('theater-canvas');
+        theaterCanvas.classList.add('active');
+        setTimeout(() => { theaterCanvas.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    }
+
+    function terminateVaultTheater() {
+        document.getElementById('theater-canvas').classList.remove('active');
+        document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function triggerStudioLightbox(src) {
+        document.getElementById('lightbox-studio-element').src = src;
+        document.getElementById('lightbox-studio-layer').classList.add('active');
+    }
+
+    function dismissStudioLightbox() {
+        document.getElementById('lightbox-studio-layer').classList.remove('active');
+    }
+</script>
+</body>
+</html>
+
+
